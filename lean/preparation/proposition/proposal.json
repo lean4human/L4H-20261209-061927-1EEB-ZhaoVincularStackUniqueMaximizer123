@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ written as words.",
+      "id": "permutation-domain",
+      "lean_fragment": "def Zhao419.isPerm (n : Nat) (word : List Nat) : Prop :=\n  word.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ written as words. A stack word $w$, read from top to bottom, contains $1\\underline{23}$ (also written $1\\text{-}23$) if some positions $i<j<j+1$ satisfy $w_i<w_j<w_{j+1}$. The underline requires the last two positions of the occurrence to be adjacent.",
+      "id": "vincular-pattern",
+      "lean_fragment": "def Zhao419.contains (stack : List Nat) : Prop :=\n  ∃ i : Fin stack.length, ∃ j : Fin stack.length,\n    i.val < j.val ∧ j.val + 1 < stack.length ∧\n      stack[i.val]! < stack[j.val]! ∧ stack[j.val]! < stack[j.val + 1]!",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\mathrm{SC}_{1\\underline{23}}$ reads the input from left to right with an initially empty stack. Push the next entry if the resulting stack avoids $1\\underline{23}$. Otherwise pop the top entry to the output and retry the same input entry. Once the input is exhausted, pop the remaining stack to the output. Count preimages among the inputs in $S_n$.",
+      "id": "right-greedy-stack",
+      "lean_fragment": "def Zhao419.push (x : Nat) : List Nat → List Nat × List Nat\n  | [] => ([], [x])\n  | top :: rest =>\n    if Zhao419.contains (x :: top :: rest) then\n      let pushed := Zhao419.push x rest\n      (top :: pushed.1, pushed.2)\n    else ([], x :: top :: rest)\n\n/-- Read the input from left to right, then drain the stack. -/\ndef Zhao419.process : List Nat → List Nat → List Nat\n  | [], stack => stack\n  | x :: input, stack =>\n    let pushed := Zhao419.push x stack\n    pushed.1 ++ Zhao419.process input pushed.2\n\ndef Zhao419.sc (input : List Nat) : List Nat :=\n  Zhao419.process input []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Once the input is exhausted, pop the remaining stack to the output. Count preimages among the inputs in $S_n$.",
+      "id": "preimage-cardinality",
+      "lean_fragment": "/-- The number of preimages of the output among the permutations of 1 through n. -/\ndef Zhao419.fiberSize (n : Nat) (output : List Nat) : Nat :=\n  let inputs := (List.range' 1 n).permutations'\n  ((inputs.filter fun input => Zhao419.sc input == output).toFinset).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, put $\\pi^\\star=(n-1)(n-2)\\cdots 1\\,n$. Prove or disprove that $\\pi^\\star$ uniquely maximizes the number of preimages under $\\mathrm{SC}_{1\\underline{23}}$ over $S_n$. In other words, for every $\\pi\\in S_n$ distinct from $\\pi^\\star$,\n$$\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\bigr|\n<\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi^\\star)\\bigr|.\n$$",
+      "id": "strict-unique-maximum",
+      "lean_fragment": "def Zhao419.candidate (n : Nat) : List Nat :=\n  (List.range' 1 (n - 1)).reverse ++ [n]\n\n/-- Zhao, arXiv:2410.17057v1, §4.1.4, Conjecture 4.19, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 2 ≤ n →\n    Zhao419.isPerm n (Zhao419.candidate n) ∧\n      ∀ output, Zhao419.isPerm n output → output ≠ Zhao419.candidate n →\n        Zhao419.fiberSize n output < Zhao419.fiberSize n (Zhao419.candidate n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca694234747aac3e3c344526bb10d5af94e69863",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target implements the vincular stack on one-line permutations and compares every other output's fiber size strictly with that of the specified output.",
+      "credit": "William Zhao posed Conjecture 4.19 in arXiv:2410.17057v1 on 19 October 2024 and gave the candidate count in Lemma 4.15. Lemma 2.1 credits Colin Defant and Kai Zheng for the value-complement identity.",
+      "motivation": "The prescribed output has an exact fiber size by Lemma 4.15. Conjecture 4.19 asks whether it alone attains the maximum for the 1-23 stack at each size.",
+      "statement": "For each integer $n\\ge 2$, put $\\pi^\\star=(n-1)(n-2)\\cdots 1\\,n$. Prove or disprove that $\\pi^\\star$ uniquely maximizes the number of preimages under $\\mathrm{SC}_{1\\underline{23}}$ over $S_n$. In other words, for every $\\pi\\in S_n$ distinct from $\\pi^\\star$,\n$$\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\bigr|\n<\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi^\\star)\\bigr|.\n$$",
+      "title": "Unique maximizer for the 1-23-avoiding stack (Zhao’s Conjecture 4.19)"
+    },
+    "zh": {
+      "contribution": "Lean 定义邻接模式检测、栈映射及其在排列集合内的有限原像集，并将指定输出的原像数与其他每个输出严格比较。",
+      "credit": "William Zhao 于 2024 年 10 月 19 日在 arXiv:2410.17057v1 提出猜想 4.19，并在引理 4.15 计算指定排列的原像数。引理 2.1 将逐项取补的共轭恒等式归功于 Colin Defant 和 Kai Zheng。",
+      "motivation": "引理 4.15 给出指定排列的原像数。猜想 4.19 进一步询问，对每个长度，该排列是否是规避邻接模式 1-23 的栈映射的唯一原像数最大者。",
+      "statement": "对每个整数 $n\\ge 2$，设 $\\pi^\\star=(n-1)(n-2)\\cdots 1\\,n$。证明或否证 $\\pi^\\star$ 是 $S_n$ 中使映射 $\\mathrm{SC}_{1\\underline{23}}$ 的原像数达到最大的唯一排列。也就是说，对每个异于 $\\pi^\\star$ 的 $\\pi\\in S_n$，\n$$\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\bigr|\n<\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi^\\star)\\bigr|.\n$$",
+      "title": "规避 1-23 的栈的唯一原像数最大排列（Zhao 猜想 4.19）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-061927-1EEB-ZhaoVincularStackUniqueMaximizer123",
+  "review_scope": {
+    "boundary_cases": "The source section starts at n=2. Three positions are required for the forbidden pattern. At n=2 the reverse map exchanges the only two permutations and both fibers have size one.",
+    "correspondence": {
+      "conclusion": "The word (n−1)(n−2)⋯1n belongs to S_n and has strictly more preimages than each different output for the stack avoiding 1-23.",
+      "correspondence": "The list encoding gives exactly the paper's domain, the two bounded comparisons require the correct adjacency, and the stack recursion preserves the specified order of output. Strict fiber comparison is equivalent to unique maximality.",
+      "definitions": "Section 2.1 gives the relative-order and adjacency test, while the right-greedy processing and Fig. 4 determine the stack map. Section 4.1 counts inputs mapping to each output.",
+      "hypotheses": "For every n ≥ 2 in the range set at the start of §4.1.4, use permutations of 1 through n. Each competing output is distinct from the candidate.",
+      "reviewer": "site-review-mx5w5gPjnpyOV1kIwAzsByLgWpE7cymQBon5aJ61Cak",
+      "scope": "The 1-23 sentence represents both sentences through Lemma 2.1. Conjecture 4.14 gives the maximum value, while Conjecture 5.2 asks for the second-largest distinct value and the multiplicity of a specified fiber size.",
+      "source_statement": "William Zhao, Stack-Sorting with Stacks Avoiding Vincular Patterns, arXiv:2410.17057v1, §4.1.4, printed and PDF p. 19, Conjecture 4.19. The first sentence underlines only 23."
+    },
+    "dependencies": "Mathlib provides bounded list indexing, list permutations, and finite cardinality. The paper's Lemma 2.1 gives equivalence of the complementary formulations.",
+    "domains": "The domain is all n ≥ 2 and the one-line permutations of labels 1 through n. The input and output use the same S_n.",
+    "nonvacuity": "The candidate and its distinct competitor [2,1] are both in S_2 and each has one preimage. Thus the strict comparison makes a substantive assertion even at the smallest allowed size.",
+    "preparer": "site-publication-ca694234747aac3e3c344526bb10d5af94e69863",
+    "reviewer": "site-review-mx5w5gPjnpyOV1kIwAzsByLgWpE7cymQBon5aJ61Cak",
+    "source_sha256": "6145b847b58537f6327a4c280c4438cdc72f763d87efaee2950803c5f20a19f1",
+    "target_digest": "409c9aa83eaee277066b09321813958af35635a8b6e4617e0da35754c122577c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "§4.1.4, Conjecture 4.19, first sentence, printed p. 19 (PDF page 19).",
+    "path": "README.md",
+    "prior_credit": "Zhao posed the unique maximizer in Conjecture 4.19 and computed its preimage count in Lemma 4.15. Lemma 2.1 credits Defant and Zheng for value-complement conjugacy, which transports the first sentence to the second. The pinned TrureTuring witness for Conjecture 4.14, combined with Lemma 4.15, gives a counterexample to maximality at length nine.",
+    "revision": "ca694234747aac3e3c344526bb10d5af94e69863",
+    "sha256": "6145b847b58537f6327a4c280c4438cdc72f763d87efaee2950803c5f20a19f1"
+  },
+  "source_digest": "6145b847b58537f6327a4c280c4438cdc72f763d87efaee2950803c5f20a19f1",
+  "sources": {
+    "README.md": {
+      "sha256": "6145b847b58537f6327a4c280c4438cdc72f763d87efaee2950803c5f20a19f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Permutation\nimport Mathlib.Data.Finset.Card\n\n/-- A stack word, read from top to bottom, contains 1-23 when\nthe second and third entries of an increasing triple are adjacent. -/\ndef Zhao419.contains (stack : List Nat) : Prop :=\n  ∃ i : Fin stack.length, ∃ j : Fin stack.length,\n    i.val < j.val ∧ j.val + 1 < stack.length ∧\n      stack[i.val]! < stack[j.val]! ∧ stack[j.val]! < stack[j.val + 1]!\n\ninstance (stack : List Nat) : Decidable (Zhao419.contains stack) := by\n  unfold Zhao419.contains\n  infer_instance\n\n/-- Return the emitted entries and the new stack after pushing the next entry.\nIf the proposed stack contains the pattern, pop its top and retry. -/\ndef Zhao419.push (x : Nat) : List Nat → List Nat × List Nat\n  | [] => ([], [x])\n  | top :: rest =>\n    if Zhao419.contains (x :: top :: rest) then\n      let pushed := Zhao419.push x rest\n      (top :: pushed.1, pushed.2)\n    else ([], x :: top :: rest)\n\n/-- Read the input from left to right, then drain the stack. -/\ndef Zhao419.process : List Nat → List Nat → List Nat\n  | [], stack => stack\n  | x :: input, stack =>\n    let pushed := Zhao419.push x stack\n    pushed.1 ++ Zhao419.process input pushed.2\n\ndef Zhao419.sc (input : List Nat) : List Nat :=\n  Zhao419.process input []\n\ndef Zhao419.isPerm (n : Nat) (word : List Nat) : Prop :=\n  word.Perm (List.range' 1 n)\n\ninstance (n : Nat) (word : List Nat) : Decidable (Zhao419.isPerm n word) := by\n  unfold Zhao419.isPerm\n  infer_instance\n\n/-- The number of preimages of the output among the permutations of 1 through n. -/\ndef Zhao419.fiberSize (n : Nat) (output : List Nat) : Nat :=\n  let inputs := (List.range' 1 n).permutations'\n  ((inputs.filter fun input => Zhao419.sc input == output).toFinset).card\n\ndef Zhao419.candidate (n : Nat) : List Nat :=\n  (List.range' 1 (n - 1)).reverse ++ [n]\n\n/-- Zhao, arXiv:2410.17057v1, §4.1.4, Conjecture 4.19, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 2 ≤ n →\n    Zhao419.isPerm n (Zhao419.candidate n) ∧\n      ∀ output, Zhao419.isPerm n output → output ≠ Zhao419.candidate n →\n        Zhao419.fiberSize n output < Zhao419.fiberSize n (Zhao419.candidate n)\n",
+    "state": "preparing",
+    "target_digest": "409c9aa83eaee277066b09321813958af35635a8b6e4617e0da35754c122577c"
+  },
+  "target_id": "proposition"
+}
