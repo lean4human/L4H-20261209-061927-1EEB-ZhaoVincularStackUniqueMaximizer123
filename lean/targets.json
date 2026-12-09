@@ -24,6 +24,30 @@
           "value": "猜想将一个已知原像数的具体排列与其他所有输出排列比较，问它在邻接模式栈映射下是否具有严格最多的原像。"
         }
       },
+      "review": {
+        "boundary_cases": "The source section starts at n=2. Three positions are required for the forbidden pattern. At n=2 the reverse map exchanges the only two permutations and both fibers have size one.",
+        "correspondence": {
+          "conclusion": "The word (n−1)(n−2)⋯1n belongs to S_n and has strictly more preimages than each different output for the stack avoiding 1-23.",
+          "correspondence": "The list encoding gives exactly the paper's domain, the two bounded comparisons require the correct adjacency, and the stack recursion preserves the specified order of output. Strict fiber comparison is equivalent to unique maximality.",
+          "definitions": "Section 2.1 gives the relative-order and adjacency test, while the right-greedy processing and Fig. 4 determine the stack map. Section 4.1 counts inputs mapping to each output.",
+          "hypotheses": "For every n ≥ 2 in the range set at the start of §4.1.4, use permutations of 1 through n. Each competing output is distinct from the candidate.",
+          "reviewer": "site-review-mx5w5gPjnpyOV1kIwAzsByLgWpE7cymQBon5aJ61Cak",
+          "scope": "The 1-23 sentence represents both sentences through Lemma 2.1. Conjecture 4.14 gives the maximum value, while Conjecture 5.2 asks for the second-largest distinct value and the multiplicity of a specified fiber size.",
+          "source_statement": "William Zhao, Stack-Sorting with Stacks Avoiding Vincular Patterns, arXiv:2410.17057v1, §4.1.4, printed and PDF p. 19, Conjecture 4.19. The first sentence underlines only 23."
+        },
+        "dependencies": "Mathlib provides bounded list indexing, list permutations, and finite cardinality. The paper's Lemma 2.1 gives equivalence of the complementary formulations.",
+        "domains": "The domain is all n ≥ 2 and the one-line permutations of labels 1 through n. The input and output use the same S_n.",
+        "evidence": {
+          "audit_sha256": "5724617029172d404ca9dedf7d24184bd61eec2055c1359e8907ca96e9276a85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b06c8aedcf4c25a4d1e5d9a741a07ababc9c306961811692aaad64c535c3fa28"
+        },
+        "nonvacuity": "The candidate and its distinct competitor [2,1] are both in S_2 and each has one preimage. Thus the strict comparison makes a substantive assertion even at the smallest allowed size.",
+        "preparer": "site-publication-ca694234747aac3e3c344526bb10d5af94e69863",
+        "reviewer": "site-review-mx5w5gPjnpyOV1kIwAzsByLgWpE7cymQBon5aJ61Cak",
+        "source_sha256": "6145b847b58537f6327a4c280c4438cdc72f763d87efaee2950803c5f20a19f1",
+        "target_digest": "409c9aa83eaee277066b09321813958af35635a8b6e4617e0da35754c122577c"
+      },
       "source": {
         "authors": [
           "William Zhao"
@@ -34,7 +58,7 @@
         "revision": "ca694234747aac3e3c344526bb10d5af94e69863",
         "sha256": "6145b847b58537f6327a4c280c4438cdc72f763d87efaee2950803c5f20a19f1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "409c9aa83eaee277066b09321813958af35635a8b6e4617e0da35754c122577c"
     }
   }

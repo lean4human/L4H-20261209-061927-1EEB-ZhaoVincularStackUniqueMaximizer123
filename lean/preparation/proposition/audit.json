@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first size of the section is two, giving the words [1,2] and [2,1]. At size one the uniqueness condition on the sole member would hold automatically.",
+      "clause": "permutation-domain",
+      "conclusion": "The Lean membership predicate selects precisely the same finite set over which the source takes the maximum.",
+      "definitions": "List.range' 1 n is the one-line word 1 through n, so its list permutations are exactly the words in Zhao's S_n.",
+      "dependencies": "Mathlib's List.Perm preserves length and multiplicities and therefore enforces precisely the one-line permutation condition.",
+      "hypotheses": "The domain requires every label from 1 through n once. Membership applies to input words counted in fibers and output words compared in the conjecture.",
+      "nonvacuity": "The increasing word belongs to S_n for every allowed n and the prescribed output is also a member.",
+      "quantifiers": "The permutations in §4.1.4 range over a fixed S_n at each size. The opening size quantifier ranges over every n at least two.",
+      "scope_and_credit": "The S_n notation is the domain of Zhao's Conjectures 4.14 and 4.19 in §4.1.4 of the fixed arXiv preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word of length below three has no ordered triple. A word of length three can witness containment only with all three positions.",
+      "clause": "vincular-pattern",
+      "conclusion": "A witness satisfies exactly the relative-order and adjacency requirements of the pattern with only 23 underlined.",
+      "definitions": "The two increasing comparisons give ranks 1, 2, 3 in order. The bound on j+1 makes the last two positions adjacent as printed on p. 19.",
+      "dependencies": "The Fin bounds and the explicit j+1 bound keep all three list lookups in range, and the finite test is decidable.",
+      "hypotheses": "Stack positions are read from the head, which is the top. The guard i < j makes the triple strictly ordered and the input permutation provides distinct values.",
+      "nonvacuity": "The stack [1,4,2,3] contains the pattern at positions 0, 2, 3, showing that adjacency is required only for the last pair.",
+      "quantifiers": "Section 2.1 quantifies existentially over ordered occurrence positions. Lean chooses two bounded positions i and j and fixes the third at j+1.",
+      "scope_and_credit": "Zhao explains underlining in §2.1 on pp. 3–4, and the first sentence of Conjecture 4.19 prints 1 with the adjacent pair 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On exhaustion Process returns the entire remaining stack. At n=2 both pushes are legal and the final drain reverses the input.",
+      "clause": "right-greedy-stack",
+      "conclusion": "The recursion appends the emitted tops in time order and returns the remaining stack in top-first order when the input is exhausted.",
+      "definitions": "In Zhao's convention the resulting stack is tested as a whole. If it contains the pattern, the old top is emitted and the same entry is retried.",
+      "dependencies": "The containment test governs each structural recursion. Each entry moves from input to stack to output exactly once, preserving permutation membership.",
+      "hypotheses": "The initial stack is empty. Adding an entry to an empty stack is legal, and each accepted push or pop preserves avoidance of the current stack.",
+      "nonvacuity": "Zhao's Fig. 4 shows the map taking 514362 to 632415. The frozen Lean stack computes that same output.",
+      "quantifiers": "Process handles every pending input entry in order. For each entry push recurses on shorter stack suffixes until the proposed push is legal.",
+      "scope_and_credit": "Zhao's description of right-greedy processing, §2.1 and Fig. 4 fix the map used in the first sentence of Conjecture 4.19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unattained output has count zero. At n=2 each of the two output words is attained by a single input because the map reverses both orders.",
+      "clause": "preimage-cardinality",
+      "conclusion": "Converting the filtered enumeration to a finset and taking its cardinality computes the preimage size used in the strict comparison.",
+      "definitions": "The superscript −1 in §4.1 denotes the set of inputs sent by SC to the given output. Lean filters the permutations by equality of output words.",
+      "dependencies": "List.mem_permutations' describes enumeration membership by List.Perm. List equality and Finset.card then give the cardinality of the finite input set.",
+      "hypotheses": "Each counted input permutes the labels 1 through n and has exactly the requested stack image, as required for the inverse image under SC on S_n.",
+      "nonvacuity": "Lemma 4.15 gives the prescribed output a fiber of size 2^(n−2) in the allowed range, including one at n=2.",
+      "quantifiers": "For every size and output, the count ranges over the full finite set of permutations of the same size.",
+      "scope_and_credit": "Zhao's Lemma 4.15 counts the prescribed output's fiber, and Conjecture 4.19 compares its fiber size with those of all other outputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the candidate [1,2] and the other output [2,1] tie at one preimage each. The Lean target requires 1 < 1 in this instance.",
+      "clause": "strict-unique-maximum",
+      "conclusion": "On this finite domain, the candidate is the unique maximizer exactly when the fiber of each distinct output is strictly smaller.",
+      "definitions": "Reversing the list of labels 1 through n−1 and appending n constructs exactly the prescribed word (n−1)(n−2)⋯1n.",
+      "dependencies": "Lemma 2.1 conjugates SC by entrywise x ↦ n+1−x, which preserves adjacency and bijects the fibers. It sends the candidate to 23⋯n1.",
+      "hypotheses": "Candidate membership holds by construction at every permitted size. The comparison assumes that the other output belongs to S_n and differs from the candidate.",
+      "nonvacuity": "The comparison has a distinct eligible output at every size n ≥ 2. The two-element witness yields the checked negation of the universal proposition.",
+      "quantifiers": "The universal size binder covers the n ≥ 2 range of §4.1.4, and the output binder compares the candidate with every different member of the fixed S_n.",
+      "scope_and_credit": "Zhao poses the claim in 4.19 p. 19. Defant and Zheng receive credit in Lemma 2.1 for the complement identity that transports the first sentence to the second.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b06c8aedcf4c25a4d1e5d9a741a07ababc9c306961811692aaad64c535c3fa28",
+  "repository": "lean4human/L4H-20261209-061927-1EEB-ZhaoVincularStackUniqueMaximizer123",
+  "reviewer_operation": "site-review-mx5w5gPjnpyOV1kIwAzsByLgWpE7cymQBon5aJ61Cak",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "William Zhao's arXiv:2410.17057v1, §4.1.4, Conjecture 4.19 on p. 19 specifies the unique maximizer for the stack with the last two ranks of 123 underlined. Section 2.1, Fig. 4 and the opening range of §4.1.4 fix the stack operation and n ≥ 2 domain. In the frozen target, list membership ranges over S_n and the candidate reverses the first n−1 labels before appending n. The right-greedy process starts with the empty stack and the finite fiber counts every permutation with the given output once. Strict comparison with each distinct output is equivalent to unique maximization. The second sentence follows in both directions by the entrywise complement involution of Lemma 2.1, which converts the pattern to 3-21, matches the prescribed outputs and bijects the fibers. Lemma 4.15 supplies the candidate count, while Conjectures 4.14 and 5.2 concern other extremal assertions. At n=2 the common fiber size one gives a counterexample to uniqueness.",
+  "source_digest": "6145b847b58537f6327a4c280c4438cdc72f763d87efaee2950803c5f20a19f1",
+  "target_id": "proposition"
+}
