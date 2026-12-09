@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-061927-1EEB-ZhaoVincularStackUniqueMaximizer123",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, put $\\pi^\\star=(n-1)(n-2)\\cdots 1\\,n$. Prove or disprove that $\\pi^\\star$ uniquely maximizes the number of preimages under $\\mathrm{SC}_{1\\underline{23}}$ over $S_n$. In other words, for every $\\pi\\in S_n$ distinct from $\\pi^\\star$,\n$$\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\bigr|\n<\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi^\\star)\\bigr|.\n$$",
+          "title": "Unique maximizer for the 1-23-avoiding stack (Zhao’s Conjecture 4.19)",
+          "value": "The conjecture asks whether one explicit output has strictly more preimages than every other output, linking the known count for that output to the extremal behavior of the stack map."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，设 $\\pi^\\star=(n-1)(n-2)\\cdots 1\\,n$。证明或否证 $\\pi^\\star$ 是 $S_n$ 中使映射 $\\mathrm{SC}_{1\\underline{23}}$ 的原像数达到最大的唯一排列。也就是说，对每个异于 $\\pi^\\star$ 的 $\\pi\\in S_n$，\n$$\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\bigr|\n<\n\\bigl|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi^\\star)\\bigr|.\n$$",
+          "title": "规避 1-23 的栈的唯一原像数最大排列（Zhao 猜想 4.19）",
+          "value": "猜想将一个已知原像数的具体排列与其他所有输出排列比较，问它在邻接模式栈映射下是否具有严格最多的原像。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "§4.1.4, Conjecture 4.19, first sentence, printed p. 19 (PDF page 19).",
+        "path": "README.md",
+        "prior_credit": "Zhao posed the unique maximizer in Conjecture 4.19 and computed its preimage count in Lemma 4.15. Lemma 2.1 credits Defant and Zheng for value-complement conjugacy, which transports the first sentence to the second. The pinned TrureTuring witness for Conjecture 4.14, combined with Lemma 4.15, gives a counterexample to maximality at length nine.",
+        "revision": "ca694234747aac3e3c344526bb10d5af94e69863",
+        "sha256": "6145b847b58537f6327a4c280c4438cdc72f763d87efaee2950803c5f20a19f1"
+      },
+      "state": "preparing",
+      "target_digest": "409c9aa83eaee277066b09321813958af35635a8b6e4617e0da35754c122577c"
+    }
+  }
 }
